@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheetFlow | PDF & Excel Tools</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">▦</span> SheetFlow</div>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="pdf">▤ <span>PDF to Excel</span></button>
+      <button class="nav-item" data-view="bulk">▧ <span>Bulk PDF to Excel</span></button>
+      <button class="nav-item" data-view="excel">▦ <span>Excel Editor</span></button>
+      <div class="side-note"><strong>Simple document tools</strong><p>Extract PDF text, arrange it into columns, and edit Excel files.</p></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">DOCUMENT WORKSPACE</div><h1 id="pageTitle">PDF to Excel</h1></div>
+        <span class="local-pill">● Files processed locally</span>
+      </header>
+
+      <section id="pdfView" class="view">
+        <div class="intro"><h2>Turn PDF text into spreadsheet rows</h2><p>Upload a PDF, create your columns, select text, and assign it to a cell.</p></div>
+        <div class="card">
+          <div class="card-head"><div><h3>1. Upload PDF files</h3><p>Select more PDFs here any time to add them to the current editing session.</p></div></div>
+          <label class="dropzone" for="pdfFiles"><span class="upload-icon">↑</span><strong>Choose PDF files</strong><span>or drag and drop them here · Max 25 MB per file</span><input id="pdfFiles" type="file" accept="application/pdf" multiple></label>
+          <div id="fileList" class="file-list"></div>
+          <button id="readPdfBtn" class="primary" disabled>Read PDF text</button>
+          <p id="pdfMessage" class="message"></p>
+        </div>
+        <div id="mappingArea" class="card hidden">
+          <div class="card-head"><div><h3>2. Create your Excel columns</h3><p>Add the fields you want in your spreadsheet.</p></div></div>
+          <div class="column-builder"><input id="newColumn" placeholder="e.g. Full Name"><button id="addColumnBtn" class="secondary">Add column</button></div>
+          <div id="columnChips" class="chips"></div>
+          <div class="mapping-layout">
+            <div><div class="pdf-section-head"><div class="section-title">PDF text <span class="hint">Select text, then choose a column</span></div><div><button id="addMorePdfBtn" class="secondary">+ Add more PDFs</button><input id="morePdfFiles" type="file" accept="application/pdf" multiple hidden></div></div><div id="documentTabs" class="tabs"></div><div id="pdfText" class="pdf-text">Your extracted PDF text will appear here.</div></div>
+            <div class="assign-panel"><div class="section-title">Selected text</div><textarea id="selectedText" rows="4" placeholder="Select text in the PDF text area..."></textarea><label for="targetColumn">Assign to column</label><select id="targetColumn"></select><button id="assignBtn" class="primary full">Add to row</button><p class="hint">Each document creates one row. Select and assign each field for every document.</p></div>
+          </div>
+          <div class="card-subhead"><div><h3>3. Spreadsheet preview</h3><p>Review the values before exporting.</p></div><button id="exportBtn" class="primary">Download Excel</button></div>
+          <div class="table-wrap"><table id="previewTable"></table></div>
+          <p id="exportMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="bulkView" class="view hidden">
+        <div class="intro"><h2>Process multiple PDFs together</h2><p>Upload multiple documents and use the same column layout. Assign values for each document, then export one combined workbook.</p></div>
+        <div class="card"><div class="info-strip">Bulk mode uses the same manual selection workflow for each file. It does not guess fields or use AI. For consistent PDF layouts, reusable automatic extraction rules can be added in a later version.</div><button class="primary" id="bulkStart">Choose multiple PDFs</button><input id="bulkFiles" type="file" accept="application/pdf" multiple hidden><p id="bulkHint" class="message">Choose files to start.</p><button id="bulkContinue" class="secondary hidden">Continue to column mapping</button></div>
+      </section>
+
+      <section id="excelView" class="view hidden">
+        <div class="intro"><h2>Edit an existing Excel workbook</h2><p>Open an .xlsx file, edit its cells, add or remove rows and columns, then download it.</p></div>
+        <div class="card"><label class="dropzone compact" for="excelFile"><span class="upload-icon">↑</span><strong>Choose Excel file</strong><span>Supported: .xlsx and .xlsm</span><input id="excelFile" type="file" accept=".xlsx,.xlsm"></label><p id="excelMessage" class="message"></p></div>
+        <div id="excelEditor" class="card hidden">
+          <div class="editor-toolbar"><div><h3>Workbook editor</h3><select id="sheetSelect"></select></div><div class="toolbar-actions"><button id="addRow" class="secondary">+ Row</button><button id="addCol" class="secondary">+ Column</button><button id="deleteRow" class="secondary">− Last row</button><button id="deleteCol" class="secondary">− Last column</button><button id="saveExcel" class="primary">Save & download</button></div></div>
+          <div class="table-wrap editable-wrap"><table id="excelTable"></table></div>
+          <p class="hint">Click any cell to edit it. Changes are kept in this browser until you save.</p>
+        </div>
+      </section>
+      <footer>SheetFlow · A lightweight PDF and Excel workspace</footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
